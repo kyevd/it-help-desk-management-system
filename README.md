@@ -14,8 +14,8 @@ the rubric.
 |---|---|---|
 | Phase 1: Establish project structure and model classes. | Establish the Java package structure and create the main model classes, including tickets and technicians. | Completed - implementation verified. |
 | Phase 2: Implement managers and shared data. | Add the shared in-memory data collections and manager classes for tickets, technicians, categories, and workflow rules. | Completed - implementation verified. |
-| Phase 3: Implement ticket management GUI. | Build the Swing ticket form and ticket table with ticket creation, editing, searching, filtering, and category management. | In Progress |
-| Phase 4: Implement technician assignment and workflow. | Add technician assignment, status workflow controls, and resolution-note handling. | Planned |
+| Phase 3: Implement ticket management GUI. | Build the Swing ticket form and ticket table with ticket creation, editing, searching, filtering, and category management. | Completed - implementation verified. |
+| Phase 4: Implement technician assignment and workflow. | Add technician assignment, status workflow controls, and resolution-note handling. | Completed - implementation verified. |
 | Phase 5: Implement dashboard and reports. | Create dashboard statistics and reports for Open, Pending, In Progress, and Resolved tickets. | Planned |
 | Phase 6: Integrate all modules. | Connect the dashboard, ticket management, technician management, workflow, and report screens through the main application window. | Planned |
 | Phase 7: Test and fix bugs. | Test the complete application, handle invalid input, fix defects, and prepare the final demonstration build. | Planned |
