@@ -158,6 +158,7 @@ public class TicketPanel extends JPanel {
                 TEXT_COLOR));
         actionsPanel.add(createButton("Cancel Ticket", new Color(255, 235, 232),
                 new Color(170, 65, 55)));
+        actionsPanel.add(createButton("Workflow", PRIMARY_COLOR, Color.WHITE));
         actionsPanel.add(createButton("Manage Categories", new Color(232, 237, 243),
                 TEXT_COLOR));
         actionsPanel.add(createButton("Refresh", new Color(232, 237, 243),
@@ -170,12 +171,14 @@ public class TicketPanel extends JPanel {
         JButton updateButton = (JButton) actionsPanel.getComponent(1);
         JButton deleteButton = (JButton) actionsPanel.getComponent(2);
         JButton cancelButton = (JButton) actionsPanel.getComponent(3);
-        JButton categoriesButton = (JButton) actionsPanel.getComponent(4);
-        JButton refreshButton = (JButton) actionsPanel.getComponent(5);
+        JButton workflowButton = (JButton) actionsPanel.getComponent(4);
+        JButton categoriesButton = (JButton) actionsPanel.getComponent(5);
+        JButton refreshButton = (JButton) actionsPanel.getComponent(6);
         newButton.addActionListener(event -> ticketForm.resetForm());
         updateButton.addActionListener(event -> loadSelectedTicket());
         deleteButton.addActionListener(event -> deleteSelectedTicket());
         cancelButton.addActionListener(event -> cancelSelectedTicket());
+        workflowButton.addActionListener(event -> openWorkflowDialog());
         categoriesButton.addActionListener(event -> showCategoryDialog());
         refreshButton.addActionListener(event -> refreshData());
 
@@ -407,6 +410,21 @@ public class TicketPanel extends JPanel {
         } catch (RuntimeException exception) {
             showError(exception.getMessage());
         }
+    }
+
+    private void openWorkflowDialog() {
+        Ticket selectedTicket = getSelectedTicket();
+        if (selectedTicket == null) {
+            showInfo("Select a ticket first.");
+            return;
+        }
+        Window owner = SwingUtilities.getWindowAncestor(this);
+        TicketWorkflowDialog dialog = new TicketWorkflowDialog(owner,
+                selectedTicket, technicianManager, workflowManager,
+                () -> refreshTable(selectedTicket.getId()));
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+        refreshData();
     }
 
     private void showCategoryDialog() {

@@ -2,6 +2,27 @@
 
 Java Swing final project for OOPROG21.
 
+## Official seven-phase development plan
+
+This plan describes the team's implementation process. It is separate from
+the instructor's grading rubric and should not be used as a replacement for
+the rubric.
+
+### Development progress tracker
+
+| Phase | Description | Status |
+|---|---|---|
+| Phase 1: Establish project structure and model classes. | Establish the Java package structure and create the main model classes, including tickets and technicians. | Completed - implementation verified. |
+| Phase 2: Implement managers and shared data. | Add the shared in-memory data collections and manager classes for tickets, technicians, categories, and workflow rules. | Completed - implementation verified. |
+| Phase 3: Implement ticket management GUI. | Build the Swing ticket form and ticket table with ticket creation, editing, searching, filtering, and category management. | In Progress |
+| Phase 4: Implement technician assignment and workflow. | Add technician assignment, status workflow controls, and resolution-note handling. | Planned |
+| Phase 5: Implement dashboard and reports. | Create dashboard statistics and reports for Open, Pending, In Progress, and Resolved tickets. | Planned |
+| Phase 6: Integrate all modules. | Connect the dashboard, ticket management, technician management, workflow, and report screens through the main application window. | Planned |
+| Phase 7: Test and fix bugs. | Test the complete application, handle invalid input, fix defects, and prepare the final demonstration build. | Planned |
+
+The phases are kept as development milestones only. They do not create
+physical folders and do not change the Java package architecture.
+
 ## Phase 1 shared model contract
 
 The initial model layer is in `src/model`:
