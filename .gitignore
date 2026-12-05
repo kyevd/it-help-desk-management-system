@@ -1,0 +1,10 @@
+
+# Java compiled files
+out/
+*.class
+
+# VS Code settings
+.vscode/
+
+# IDE files
+.idea/
