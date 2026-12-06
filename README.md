@@ -2,70 +2,95 @@
 
 Java Swing final project for OOPROG21.
 
-## Official seven-phase development plan
+## Development plan
 
-This plan describes the team's implementation process. It is separate from
-the instructor's grading rubric and should not be used as a replacement for
-the rubric.
+These phases describe how the team is building the project. They are separate
+from the instructor's grading rubric.
 
-### Development progress tracker
+### Progress tracker
 
-| Phase | Description | Status |
+| Phase | What we are doing | Status |
 |---|---|---|
-| Phase 1: Establish project structure and model classes. | Establish the Java package structure and create the main model classes, including tickets and technicians. | Completed - implementation verified. |
-| Phase 2: Implement managers and shared data. | Add the shared in-memory data collections and manager classes for tickets, technicians, categories, and workflow rules. | Completed - implementation verified. |
-| Phase 3: Implement ticket management GUI. | Build the Swing ticket form and ticket table with ticket creation, editing, searching, filtering, and category management. | Completed - implementation verified. |
-| Phase 4: Implement technician assignment and workflow. | Add technician assignment, status workflow controls, and resolution-note handling. | Completed - implementation verified. |
-| Phase 5: Implement dashboard and reports. | Create dashboard statistics and reports for Open, Pending, In Progress, and Resolved tickets. | Planned |
-| Phase 6: Integrate all modules. | Connect the dashboard, ticket management, technician management, workflow, and report screens through the main application window. | Planned |
-| Phase 7: Test and fix bugs. | Test the complete application, handle invalid input, fix defects, and prepare the final demonstration build. | Planned |
+| Phase 1: Establish project structure and model classes. | Set up the package folders and create the main data classes. | Completed - verified |
+| Phase 2: Implement managers and shared data. | Add `AppData` and the managers for tickets, technicians, categories, and workflow rules. | Completed - verified |
+| Phase 3: Implement ticket management GUI. | Build the ticket form and JTable screen for creating, editing, searching, filtering, and managing categories. | Completed - verified |
+| Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
+| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | Planned |
+| Phase 6: Integrate all modules. | Connect the screens through the main application window. | Planned |
+| Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | Planned |
 
-The phases are kept as development milestones only. They do not create
-physical folders and do not change the Java package architecture.
+The phase names and order come from the project instructions. They are
+milestones for development, not physical folders in the project.
 
-## Today's progress - December 6, 2026
+## Current project structure
 
-- Reviewed and verified the implementations for Phases 1 through 4.
-- Removed the obsolete nested `ITHelpDeskSupportSystem` source tree that
-  duplicated the root Java packages and caused duplicate-class errors.
-- Confirmed that the remaining `src` tree compiles successfully with the
-  available JDK.
-- Tested ticket creation, searching, filtering, technician management,
-  assignment, status transitions, resolution notes, cancellation, and
-  deletion rules.
-- Tested the ticket and technician Swing panels in headless mode, including
-  their tables and workflow controls.
-- Confirmed that Phase 5 dashboard and report classes, the main application
-  window, and final integration are still unfinished.
-
-The current working source tree is the single root `src` directory. Phases 5,
-6, and 7 remain planned.
-
-## Phase 1 shared model contract
-
-The initial model layer is in `src/model`:
-
-- `Ticket` stores customer, issue, category, priority, workflow status,
-  technician assignment, resolution notes, and creation time.
-- `Technician` stores technician identity, contact details, specialization,
-  and active/inactive state.
-
-`Ticket.Priority` and `Ticket.Status` are enums so the GUI and manager classes
-can share the same allowed values. New tickets start as `Open`, and a ticket
-can be unassigned by setting its technician ID to `null`.
-
-Managers should validate cross-object rules. For example, only a manager that
-has access to the technician collection should assign a technician, and
-`WorkflowManager` should validate status transitions and require resolution
-notes before `Resolved`.
-
-## Compile the model classes
-
-From this project directory:
+The project has one Java source tree under `src`:
 
 ```text
-javac -d out src/model/Ticket.java src/model/Technician.java
+src/
+    model/
+        Ticket.java
+        Technician.java
+    manager/
+        TicketManager.java
+        TechnicianManager.java
+        WorkflowManager.java
+    data/
+        AppData.java
+    gui/
+        TicketForm.java
+        TicketPanel.java
+        TechnicianPanel.java
+        TicketWorkflowDialog.java
 ```
 
-The command should finish without errors and create compiled classes in
-`out/model`.
+### Models
+
+`Ticket` stores the customer, issue, category, priority, status, technician
+assignment, resolution notes, and creation time. `Technician` stores the
+technician's name, email, specialization, and active status.
+
+`Ticket.Priority` contains Low, Medium, High, and Urgent. `Ticket.Status`
+contains Open, Assigned, In Progress, Pending, Resolved, and Cancelled. New
+tickets start as Open.
+
+### Managers and shared data
+
+`AppData` keeps the in-memory `ArrayList` collections. `TicketManager` handles
+tickets and categories. `TechnicianManager` handles technician records.
+`WorkflowManager` checks assignments, status changes, cancellation, and the
+resolution-note rule.
+
+### Current GUI
+
+The ticket screen supports ticket entry, editing, searching, filters, JTable
+display, cancellation, deletion of appropriate Open tickets, and category
+management. The technician screen supports technician records. The workflow
+dialog handles assignment, status changes, and resolution notes.
+
+## Progress recorded on December 6, 2026
+
+- The duplicate nested `ITHelpDeskSupportSystem` source tree was removed.
+  Its Java files were copies of the files in the root `src` tree and were
+  causing duplicate-class errors in the IDE.
+- The remaining source tree compiled successfully with the available JDK.
+- Ticket, technician, category, assignment, status, resolution, cancellation,
+  and deletion behavior was tested.
+- Both Swing panels were created in headless test mode, and their tables and
+  workflow controls were found successfully.
+- Dashboard, reports, the main application window, and final integration are
+  still waiting for Phases 5 and 6.
+
+## Compile the current source tree
+
+From this project directory, run the following in PowerShell:
+
+```powershell
+$sources = Get-ChildItem -Path .\src -Recurse -Filter *.java -File |
+    ForEach-Object { $_.FullName }
+javac -encoding UTF-8 -d .\out $sources
+```
+
+This checks all current model, manager, data, and GUI classes. The project
+does not have `Main.java` or `MainFrame.java` yet, so the next integration
+phase is still needed before it can be launched as one application.
