@@ -23,6 +23,24 @@ the rubric.
 The phases are kept as development milestones only. They do not create
 physical folders and do not change the Java package architecture.
 
+## Today's progress - December 6, 2026
+
+- Reviewed and verified the implementations for Phases 1 through 4.
+- Removed the obsolete nested `ITHelpDeskSupportSystem` source tree that
+  duplicated the root Java packages and caused duplicate-class errors.
+- Confirmed that the remaining `src` tree compiles successfully with the
+  available JDK.
+- Tested ticket creation, searching, filtering, technician management,
+  assignment, status transitions, resolution notes, cancellation, and
+  deletion rules.
+- Tested the ticket and technician Swing panels in headless mode, including
+  their tables and workflow controls.
+- Confirmed that Phase 5 dashboard and report classes, the main application
+  window, and final integration are still unfinished.
+
+The current working source tree is the single root `src` directory. Phases 5,
+6, and 7 remain planned.
+
 ## Phase 1 shared model contract
 
 The initial model layer is in `src/model`:
