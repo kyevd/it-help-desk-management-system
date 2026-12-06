@@ -3,7 +3,6 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dialog;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -136,7 +135,6 @@ public class TicketWorkflowDialog extends JDialog {
         resolveButton.addActionListener(event -> resolveTicket());
         closeButton.addActionListener(event -> dispose());
 
-        setPreferredSize(new Dimension(610, 360));
         pack();
         setSize(610, 360);
     }

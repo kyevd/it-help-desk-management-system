@@ -50,7 +50,6 @@ public class TicketPanel extends JPanel {
     private static final Color TEXT_COLOR = new Color(35, 45, 60);
     private static final Color PRIMARY_COLOR = new Color(38, 105, 170);
 
-    private final AppData appData;
     private final TicketManager ticketManager;
     private final TechnicianManager technicianManager;
     private final WorkflowManager workflowManager;
@@ -71,7 +70,6 @@ public class TicketPanel extends JPanel {
             throw new IllegalArgumentException("Ticket panel dependencies are required.");
         }
 
-        this.appData = appData;
         this.ticketManager = ticketManager;
         this.technicianManager = technicianManager;
         this.workflowManager = workflowManager;
