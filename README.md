@@ -15,7 +15,7 @@ from the instructor's grading rubric.
 | Phase 2: Implement managers and shared data. | Add `AppData` and the managers for tickets, technicians, categories, and workflow rules. | Completed - verified |
 | Phase 3: Implement ticket management GUI. | Build the ticket form and JTable screen for creating, editing, searching, filtering, and managing categories. | Completed - verified |
 | Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
-| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | Planned |
+| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | In progress - dashboard added, reports planned |
 | Phase 6: Integrate all modules. | Connect the screens through the main application window. | Planned |
 | Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | Planned |
 
@@ -38,6 +38,7 @@ src/
     data/
         AppData.java
     gui/
+        Dashboard.java
         TicketForm.java
         TicketPanel.java
         TechnicianPanel.java
@@ -68,6 +69,12 @@ display, cancellation, deletion of appropriate Open tickets, and category
 management. The technician screen supports technician records. The workflow
 dialog handles assignment, status changes, and resolution notes.
 
+The dashboard screen (`Dashboard`) shows the total ticket count, a count for
+each status, the resolution rate, bar charts by status and priority, technician
+workload, and the most recent tickets. It only reads data from `TicketManager`
+and `TechnicianManager`, and its `refreshData()` method recalculates every
+number so the main window can call it when the screen is shown.
+
 ## Progress recorded on December 6, 2026
 
 - The duplicate nested `ITHelpDeskSupportSystem` source tree was removed.
@@ -80,6 +87,15 @@ dialog handles assignment, status changes, and resolution notes.
   workflow controls were found successfully.
 - Dashboard, reports, the main application window, and final integration are
   still waiting for Phases 5 and 6.
+
+## Progress recorded on December 9, 2026
+
+- The dashboard screen was added to `src/gui` as part of Phase 5.
+- The source tree, including the dashboard, compiled successfully with the
+  available JDK.
+- The reports screen is still waiting for the rest of Phase 5.
+- The main application window and final integration are still waiting for
+  Phase 6.
 
 ## Compile the current source tree
 
