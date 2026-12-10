@@ -1,3 +1,4 @@
+$text = @'
 # IT Help Desk and Support Ticket Management System
 
 Java Swing final project for OOPROG21.
@@ -15,8 +16,8 @@ from the instructor's grading rubric.
 | Phase 2: Implement managers and shared data. | Add `AppData` and the managers for tickets, technicians, categories, and workflow rules. | Completed - verified |
 | Phase 3: Implement ticket management GUI. | Build the ticket form and JTable screen for creating, editing, searching, filtering, and managing categories. | Completed - verified |
 | Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
-| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | In progress - dashboard added, reports planned |
-| Phase 6: Integrate all modules. | Connect the screens through the main application window. | Planned |
+| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | Completed - verified |
+| Phase 6: Integrate all modules. | Connect the screens through the main application window. | Completed - verified |
 | Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | Planned |
 
 The phase names and order come from the project instructions. They are
@@ -28,6 +29,7 @@ The project has one Java source tree under `src`:
 
 ```text
 src/
+    Main.java
     model/
         Ticket.java
         Technician.java
@@ -38,7 +40,9 @@ src/
     data/
         AppData.java
     gui/
+        MainFrame.java
         Dashboard.java
+        ReportManager.java
         TicketForm.java
         TicketPanel.java
         TechnicianPanel.java
@@ -75,6 +79,19 @@ workload, and the most recent tickets. It only reads data from `TicketManager`
 and `TechnicianManager`, and its `refreshData()` method recalculates every
 number so the main window can call it when the screen is shown.
 
+The reports screen (`ReportManager`) generates All, Open, Assigned,
+In Progress, Pending, Resolved, and Cancelled ticket reports. Each report is
+shown in a table with a summary line and can be exported to a CSV file.
+
+`MainFrame` is the main application window. A navigation bar switches between
+the Dashboard, Tickets, Technicians, and Reports screens, which all share one
+`AppData` instance. Each screen refreshes when it is shown, so changes made on
+one screen appear on the others.
+
+`Main` creates the shared `AppData` and opens `MainFrame`. Starting the
+application with the `--demo` argument loads sample technicians and tickets
+through the real managers.
+
 ## Progress recorded on December 6, 2026
 
 - The duplicate nested `ITHelpDeskSupportSystem` source tree was removed.
@@ -97,7 +114,22 @@ number so the main window can call it when the screen is shown.
 - The main application window and final integration are still waiting for
   Phase 6.
 
-## Compile the current source tree
+## Progress recorded on December 10, 2026
+
+- Phase 5 was completed. `ReportManager` was added with the status reports
+  and CSV export.
+- Phase 6 was completed. `MainFrame` connects the Dashboard, Tickets,
+  Technicians, and Reports screens, and `Main` starts the application.
+- The full source tree compiled successfully with the available JDK.
+- The application was started with the demo data. The dashboard counts, the
+  report contents for each status, the CSV export, and navigation between all
+  four screens were checked.
+- A new ticket created on the Tickets screen appeared on the dashboard and in
+  the reports after switching screens.
+- Phase 7 is still planned: application-wide testing, bug fixes, and the
+  final demo preparation.
+
+## Compile and run the application
 
 From this project directory, run the following in PowerShell:
 
@@ -105,8 +137,11 @@ From this project directory, run the following in PowerShell:
 $sources = Get-ChildItem -Path .\src -Recurse -Filter *.java -File |
     ForEach-Object { $_.FullName }
 javac -encoding UTF-8 -d .\out $sources
+java -cp .\out Main
 ```
 
-This checks all current model, manager, data, and GUI classes. The project
-does not have `Main.java` or `MainFrame.java` yet, so the next integration
-phase is still needed before it can be launched as one application.
+Add `--demo` to the last command (`java -cp .\out Main --demo`) to start with
+sample technicians and tickets. Without it, the application starts empty.
+Data is kept in memory only, so it is cleared when the application closes.
+'@
+[System.IO.File]::WriteAllText("$PWD\README.md", $text, (New-Object System.Text.UTF8Encoding $false))
