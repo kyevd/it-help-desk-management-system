@@ -1,4 +1,3 @@
-$text = @'
 # IT Help Desk and Support Ticket Management System
 
 Java Swing final project for OOPROG21.
@@ -143,5 +142,3 @@ java -cp .\out Main
 Add `--demo` to the last command (`java -cp .\out Main --demo`) to start with
 sample technicians and tickets. Without it, the application starts empty.
 Data is kept in memory only, so it is cleared when the application closes.
-'@
-[System.IO.File]::WriteAllText("$PWD\README.md", $text, (New-Object System.Text.UTF8Encoding $false))
