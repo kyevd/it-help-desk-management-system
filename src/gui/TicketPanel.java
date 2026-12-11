@@ -149,29 +149,28 @@ public class TicketPanel extends JPanel {
 
         JPanel actionsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         actionsPanel.setOpaque(false);
-        actionsPanel.add(createButton("New Ticket", PRIMARY_COLOR, Color.WHITE));
-        actionsPanel.add(createButton("Update Selected", new Color(232, 237, 243),
-                TEXT_COLOR));
-        actionsPanel.add(createButton("Delete", new Color(232, 237, 243),
-                TEXT_COLOR));
-        actionsPanel.add(createButton("Cancel Ticket", new Color(255, 235, 232),
-                new Color(170, 65, 55)));
-        actionsPanel.add(createButton("Workflow", PRIMARY_COLOR, Color.WHITE));
-        actionsPanel.add(createButton("Manage Categories", new Color(232, 237, 243),
-                TEXT_COLOR));
-        actionsPanel.add(createButton("Refresh", new Color(232, 237, 243),
-                TEXT_COLOR));
+        JButton newButton = createButton("New Ticket", PRIMARY_COLOR, Color.WHITE);
+        JButton updateButton = createButton("Update Selected",
+                new Color(232, 237, 243), TEXT_COLOR);
+        JButton deleteButton = createButton("Delete",
+                new Color(232, 237, 243), TEXT_COLOR);
+        JButton cancelButton = createButton("Cancel Ticket",
+                new Color(255, 235, 232), new Color(170, 65, 55));
+        JButton workflowButton = createButton("Workflow",
+                PRIMARY_COLOR, Color.WHITE);
+        JButton categoriesButton = createButton("Manage Categories",
+                new Color(232, 237, 243), TEXT_COLOR);
+        JButton refreshButton = createButton("Refresh",
+                new Color(232, 237, 243), TEXT_COLOR);
+        actionsPanel.add(newButton);
+        actionsPanel.add(updateButton);
+        actionsPanel.add(deleteButton);
+        actionsPanel.add(cancelButton);
+        actionsPanel.add(workflowButton);
+        actionsPanel.add(categoriesButton);
+        actionsPanel.add(refreshButton);
         tablePanel.add(actionsPanel, BorderLayout.SOUTH);
 
-        // The action buttons are installed by position after creation so the
-        // panel stays compact without extra fields for one-use controls.
-        JButton newButton = (JButton) actionsPanel.getComponent(0);
-        JButton updateButton = (JButton) actionsPanel.getComponent(1);
-        JButton deleteButton = (JButton) actionsPanel.getComponent(2);
-        JButton cancelButton = (JButton) actionsPanel.getComponent(3);
-        JButton workflowButton = (JButton) actionsPanel.getComponent(4);
-        JButton categoriesButton = (JButton) actionsPanel.getComponent(5);
-        JButton refreshButton = (JButton) actionsPanel.getComponent(6);
         newButton.addActionListener(event -> ticketForm.resetForm());
         updateButton.addActionListener(event -> loadSelectedTicket());
         deleteButton.addActionListener(event -> deleteSelectedTicket());

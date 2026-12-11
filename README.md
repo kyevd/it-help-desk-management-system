@@ -17,7 +17,7 @@ from the instructor's grading rubric.
 | Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
 | Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | Completed - verified |
 | Phase 6: Integrate all modules. | Connect the screens through the main application window. | Completed - verified |
-| Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | Planned |
+| Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | In Progress |
 
 The phase names and order come from the project instructions. They are
 milestones for development, not physical folders in the project.
@@ -125,8 +125,25 @@ through the real managers.
   four screens were checked.
 - A new ticket created on the Tickets screen appeared on the dashboard and in
   the reports after switching screens.
-- Phase 7 is still planned: application-wide testing, bug fixes, and the
+- Phase 7 was ready to begin with application-wide testing, bug fixes, and
   final demo preparation.
+
+## Progress recorded on December 11, 2026
+
+- Reviewed the existing implementation and kept the current package structure,
+  shared `AppData` instance, and required features.
+- Removed the repeated `out/` entries from `.gitignore`.
+- Replaced component-index lookups in `TicketPanel` with clearly named button
+  variables, without changing the button actions.
+- Moved assigned-ticket counting into
+  `TechnicianManager.getAssignedTicketCount()`. `TechnicianPanel` now asks the
+  manager for the count instead of scanning ticket data in the table model.
+- Compiled all 14 Java source files with Java 21 compatibility using
+  `javac --release 21`; 30 class files were produced.
+- Ran a focused smoke test for technician assignment counts and construction
+  of the affected Swing panels successfully.
+- Final manual testing, screenshots, documentation completion, and oral-defense
+  preparation are still in progress.
 
 ## Compile and run the application
 
@@ -135,7 +152,7 @@ From this project directory, run the following in PowerShell:
 ```powershell
 $sources = Get-ChildItem -Path .\src -Recurse -Filter *.java -File |
     ForEach-Object { $_.FullName }
-javac -encoding UTF-8 -d .\out $sources
+javac --release 21 -encoding UTF-8 -d .\out $sources
 java -cp .\out Main
 ```
 

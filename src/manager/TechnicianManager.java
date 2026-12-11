@@ -40,6 +40,16 @@ public class TechnicianManager {
         return activeTechnicians;
     }
 
+    public int getAssignedTicketCount(int technicianId) {
+        int count = 0;
+        for (Ticket ticket : appData.getTickets()) {
+            if (Integer.valueOf(technicianId).equals(ticket.getTechnicianId())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public Technician findTechnicianById(int technicianId) {
         return appData.findTechnicianById(technicianId);
     }

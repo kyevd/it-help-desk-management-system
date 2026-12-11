@@ -21,7 +21,6 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
 import manager.TechnicianManager;
 import model.Technician;
-import model.Ticket;
 
 /**
  * Technician registration and management screen.
@@ -32,7 +31,6 @@ public class TechnicianPanel extends JPanel {
     private static final Color TEXT_COLOR = new Color(35, 45, 60);
     private static final Color PRIMARY_COLOR = new Color(38, 105, 170);
 
-    private final AppData appData;
     private final TechnicianManager technicianManager;
     private final TechnicianTableModel tableModel;
     private final JTable technicianTable;
@@ -44,7 +42,6 @@ public class TechnicianPanel extends JPanel {
                     "Technician panel dependencies are required.");
         }
 
-        this.appData = appData;
         this.technicianManager = technicianManager;
         this.tableModel = new TechnicianTableModel();
         this.technicianTable = new JTable(tableModel);
@@ -275,20 +272,11 @@ public class TechnicianPanel extends JPanel {
                 case 4:
                     return technician.isActive() ? "Active" : "Inactive";
                 case 5:
-                    return getAssignedTicketCount(technician.getId());
+                    return technicianManager.getAssignedTicketCount(
+                            technician.getId());
                 default:
                     return "";
             }
-        }
-
-        private int getAssignedTicketCount(int technicianId) {
-            int count = 0;
-            for (Ticket ticket : appData.getTickets()) {
-                if (Integer.valueOf(technicianId).equals(ticket.getTechnicianId())) {
-                    count++;
-                }
-            }
-            return count;
         }
     }
 }
