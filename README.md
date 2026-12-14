@@ -145,6 +145,18 @@ through the real managers.
 - Final manual testing, screenshots, documentation completion, and oral-defense
   preparation are still in progress.
 
+## Progress recorded on December 14, 2026
+
+- Added `IT HELP DESK AND SUPPORT TICKET MANAGEMENT SYSTEM.md` to the
+  repository as a text-based softcopy of the 25-page hardcopy documentation.
+- Preserved the documentation's page order and included page markers so the
+  Markdown file can be organized or edited before printing.
+- The softcopy includes the project description, objectives, features, class
+  descriptions, testing summary, member contributions, rubric, evaluation
+  sheet, and AI Usage Declaration Form.
+- Phase 7 remains in progress while the group completes final manual testing,
+  screenshot organization, and oral-defense preparation.
+
 ## Compile and run the application
 
 From this project directory, run the following in PowerShell:
