@@ -18,7 +18,7 @@ from the instructor's grading rubric.
 | Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
 | Phase 5: Implement dashboard and reports. | Add dashboard counts, charts, technician workload, ticket reports, and CSV export. | Completed - implemented |
 | Phase 6: Integrate all modules. | Connect the screens through the main application window and shared database. | Completed - implemented |
-| Phase 7: Test and fix bugs. | Compile the project and verify database load, CRUD, workflow, and persistence. | Smoke verification complete; full user acceptance testing remains |
+| Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | Completed - all features and scenarios manually tested |
 
 The phase names and order come from the project instructions. They are
 milestones for development, not physical folders in the project.
@@ -182,5 +182,5 @@ again against an existing database will fail or duplicate seed data.
 - SQLite persistence was integrated for tickets, technicians, and categories.
 - The SQLite driver and VS Code project launch configuration were added.
 - Compilation and a database smoke check passed for loading, CRUD, workflow,
-  persistence after reload, Swing panel construction, and CSV export. Full user
-  acceptance testing should still cover each screen and demo scenario.
+  persistence after reload, Swing panel construction, and CSV export.
+- The user manually tested all features and scenarios; Phase 7 is complete.
