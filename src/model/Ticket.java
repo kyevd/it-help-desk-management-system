@@ -84,6 +84,35 @@ public class Ticket {
         setPriority(priority);
     }
 
+    /**
+     * Rebuilds a ticket that was loaded from the database, keeping its saved
+     * status, technician, resolution notes, and creation time.
+     */
+    public Ticket(int id, LocalDateTime createdAt, String customerName,
+                  String issueTitle, String description, String category,
+                  Priority priority, Status status, Integer technicianId,
+                  String resolutionNotes) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Ticket ID must be greater than zero.");
+        }
+
+        this.id = id;
+        this.createdAt = Objects.requireNonNull(createdAt, "Created time is required.");
+        this.status = Status.OPEN;
+        this.technicianId = null;
+        this.resolutionNotes = "";
+
+        setCustomerName(customerName);
+        setIssueTitle(issueTitle);
+        setDescription(description);
+        setCategory(category);
+        setPriority(priority);
+        setTechnicianId(technicianId);
+        // Notes must be set before status so a Resolved ticket passes its check.
+        setResolutionNotes(resolutionNotes == null ? "" : resolutionNotes);
+        setStatus(status);
+    }
+
     public int getId() {
         return id;
     }

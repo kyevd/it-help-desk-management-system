@@ -1,10 +1,11 @@
-
 # Java compiled files
 out/
 *.class
 
-# VS Code settings
-.vscode/
+# Share the launch and Java project settings needed to run this app.
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
 
 # IDE files
 .idea/

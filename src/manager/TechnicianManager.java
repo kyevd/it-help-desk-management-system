@@ -57,13 +57,26 @@ public class TechnicianManager {
     public void updateTechnician(int technicianId, String fullName,
                                  String email, String specialization) {
         Technician technician = requireTechnician(technicianId);
-        technician.setFullName(fullName);
-        technician.setEmail(email);
-        technician.setSpecialization(specialization);
+        try {
+            technician.setFullName(fullName);
+            technician.setEmail(email);
+            technician.setSpecialization(specialization);
+            appData.updateTechnician(technician);
+        } catch (RuntimeException e) {
+            appData.reload(); // discard partial edits so memory matches the database
+            throw e;
+        }
     }
 
     public void setTechnicianActive(int technicianId, boolean active) {
-        requireTechnician(technicianId).setActive(active);
+        Technician technician = requireTechnician(technicianId);
+        try {
+            technician.setActive(active);
+            appData.updateTechnician(technician);
+        } catch (RuntimeException e) {
+            appData.reload();
+            throw e;
+        }
     }
 
     /**

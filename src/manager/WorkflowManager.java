@@ -38,6 +38,7 @@ public class WorkflowManager {
         if (ticket.getStatus() == Ticket.Status.OPEN) {
             ticket.setStatus(Ticket.Status.ASSIGNED);
         }
+        save(ticket);
     }
 
     /**
@@ -55,6 +56,7 @@ public class WorkflowManager {
 
         ticket.setTechnicianId(null);
         ticket.setStatus(Ticket.Status.OPEN);
+        save(ticket);
     }
 
     /**
@@ -64,6 +66,7 @@ public class WorkflowManager {
         Ticket ticket = requireTicket(ticketId);
         validateStatusChange(ticket, requestedStatus);
         ticket.setStatus(requestedStatus);
+        save(ticket);
     }
 
     public void recordResolutionNotes(int ticketId, String resolutionNotes) {
@@ -73,6 +76,7 @@ public class WorkflowManager {
                     "Cancelled tickets cannot receive resolution notes.");
         }
         ticket.setResolutionNotes(resolutionNotes);
+        save(ticket);
     }
 
     /**
@@ -88,6 +92,7 @@ public class WorkflowManager {
 
         ticket.setResolutionNotes(resolutionNotes);
         ticket.setStatus(Ticket.Status.RESOLVED);
+        save(ticket);
     }
 
     public void cancelTicket(int ticketId) {
@@ -170,6 +175,19 @@ public class WorkflowManager {
     private boolean isTerminal(Ticket ticket) {
         return ticket.getStatus() == Ticket.Status.RESOLVED
                 || ticket.getStatus() == Ticket.Status.CANCELLED;
+    }
+
+    /**
+     * Saves the ticket. If the save fails, the in-memory change is discarded by
+     * reloading from the database, so the screen never shows unsaved data.
+     */
+    private void save(Ticket ticket) {
+        try {
+            appData.updateTicket(ticket);
+        } catch (RuntimeException e) {
+            appData.reload();
+            throw e;
+        }
     }
 
     private Ticket requireTicket(int ticketId) {

@@ -189,7 +189,7 @@ public class MainFrame extends JFrame {
     private void confirmExit() {
         int choice = JOptionPane.showConfirmDialog(this,
                 "Exit the help desk system?\n"
-                + "Ticket data is kept in memory only and will be cleared.",
+                + "Ticket and technician changes are saved to the database.",
                 "Confirm exit", JOptionPane.YES_NO_OPTION);
         if (choice == JOptionPane.YES_OPTION) {
             dispose();

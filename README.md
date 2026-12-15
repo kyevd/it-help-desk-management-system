@@ -1,6 +1,7 @@
 # IT Help Desk and Support Ticket Management System
 
-Java Swing final project for OOPROG21.
+Java Swing final project for OOPROG21. The application uses SQLite to keep
+tickets, technicians, and categories between runs.
 
 ## Development plan
 
@@ -15,9 +16,9 @@ from the instructor's grading rubric.
 | Phase 2: Implement managers and shared data. | Add `AppData` and the managers for tickets, technicians, categories, and workflow rules. | Completed - verified |
 | Phase 3: Implement ticket management GUI. | Build the ticket form and JTable screen for creating, editing, searching, filtering, and managing categories. | Completed - verified |
 | Phase 4: Implement technician assignment and workflow. | Add technician management, assignment, status changes, and resolution notes. | Completed - verified |
-| Phase 5: Implement dashboard and reports. | Add dashboard counts and reports for Open, Pending, In Progress, and Resolved tickets. | Completed - verified |
-| Phase 6: Integrate all modules. | Connect the screens through the main application window. | Completed - verified |
-| Phase 7: Test and fix bugs. | Test the full application, fix problems, and prepare the final demo. | In Progress |
+| Phase 5: Implement dashboard and reports. | Add dashboard counts, charts, technician workload, ticket reports, and CSV export. | Completed - implemented |
+| Phase 6: Integrate all modules. | Connect the screens through the main application window and shared database. | Completed - implemented |
+| Phase 7: Test and fix bugs. | Compile the project and verify database load, CRUD, workflow, and persistence. | Smoke verification complete; full user acceptance testing remains |
 
 The phase names and order come from the project instructions. They are
 milestones for development, not physical folders in the project.
@@ -38,6 +39,7 @@ src/
         WorkflowManager.java
     data/
         AppData.java
+        DatabaseManager.java
     gui/
         MainFrame.java
         Dashboard.java
@@ -46,6 +48,11 @@ src/
         TicketPanel.java
         TechnicianPanel.java
         TicketWorkflowDialog.java
+db/
+    helpdesk.db
+    helpdesk_sqlite.sql
+lib/
+    sqlite-jdbc-3.36.0.3.jar
 ```
 
 ### Models
@@ -60,114 +67,120 @@ tickets start as Open.
 
 ### Managers and shared data
 
-`AppData` keeps the in-memory `ArrayList` collections. `TicketManager` handles
-tickets and categories. `TechnicianManager` handles technician records.
-`WorkflowManager` checks assignments, status changes, cancellation, and the
-resolution-note rule.
+`AppData` loads records from `db/helpdesk.db` when the application starts and
+writes each create, update, and delete to SQLite. The managers validate ticket
+and technician operations, category changes, assignment, status transitions,
+and resolution notes. The screens share one `AppData` instance.
+
+The database file is the live application data. `helpdesk_sqlite.sql` creates
+the schema, views, triggers, default categories, and demo records; it does not
+stay connected to or automatically update the live database.
 
 ### Current GUI
 
 The ticket screen supports ticket entry, editing, searching, filters, JTable
-display, cancellation, deletion of appropriate Open tickets, and category
-management. The technician screen supports technician records. The workflow
-dialog handles assignment, status changes, and resolution notes.
+display, cancellation, deletion of eligible Open tickets, and category
+management. The technician screen supports technician records and activation.
+The workflow dialog handles assignment, status changes, and resolution notes.
 
-The dashboard screen (`Dashboard`) shows the total ticket count, a count for
-each status, the resolution rate, bar charts by status and priority, technician
-workload, and the most recent tickets. It only reads data from `TicketManager`
-and `TechnicianManager`, and its `refreshData()` method recalculates every
-number so the main window can call it when the screen is shown.
+The dashboard shows totals, status and priority charts, resolution rate,
+technician workload, and recent tickets. The reports screen generates All,
+Open, Assigned, In Progress, Pending, Resolved, and Cancelled ticket reports.
+Each report is shown in a table with a summary and can be exported to CSV.
+Screens refresh when opened. `Main` creates the shared `AppData` and opens
+`MainFrame`; the `--demo` argument adds demo technicians and tickets to the
+configured database.
 
-The reports screen (`ReportManager`) generates All, Open, Assigned,
-In Progress, Pending, Resolved, and Cancelled ticket reports. Each report is
-shown in a table with a summary line and can be exported to a CSV file.
+## Tools needed to run the system
 
-`MainFrame` is the main application window. A navigation bar switches between
-the Dashboard, Tickets, Technicians, and Reports screens, which all share one
-`AppData` instance. Each screen refreshes when it is shown, so changes made on
-one screen appear on the others.
+- **JDK 21** (not only a Java Runtime Environment). `java` runs the app and
+  `javac` compiles it. The project was set up with Eclipse Temurin JDK 21.
+- **SQLite JDBC driver:** `lib/sqlite-jdbc-3.36.0.3.jar`. Keep this JAR in the
+  `lib` folder; it is required at runtime.
+- **Visual Studio Code** with **Extension Pack for Java** if using the included
+  Run and Debug configuration. The SQLite Viewer extension is optional and is
+  only for inspecting the `.db` file.
+- **SQLite command-line tool (`sqlite3`)** only if you need to create a fresh
+  database from the SQL script.
 
-`Main` creates the shared `AppData` and opens `MainFrame`. Starting the
-application with the `--demo` argument loads sample technicians and tickets
-through the real managers.
+Check the Java tools in PowerShell:
 
-## Progress recorded on December 6, 2026
+```powershell
+java -version
+javac -version
+where.exe java
+where.exe javac
+```
 
-- The duplicate nested `ITHelpDeskSupportSystem` source tree was removed.
-  Its Java files were copies of the files in the root `src` tree and were
-  causing duplicate-class errors in the IDE.
-- The remaining source tree compiled successfully with the available JDK.
-- Ticket, technician, category, assignment, status, resolution, cancellation,
-  and deletion behavior was tested.
-- Both Swing panels were created in headless test mode, and their tables and
-  workflow controls were found successfully.
-- Dashboard, reports, the main application window, and final integration are
-  still waiting for Phases 5 and 6.
+Both version commands should report Java 21. If `javac` is not found, configure
+VS Code and the terminal to use a JDK installation.
 
-## Progress recorded on December 9, 2026
+## Run in Visual Studio Code
 
-- The dashboard screen was added to `src/gui` as part of Phase 5.
-- The source tree, including the dashboard, compiled successfully with the
-  available JDK.
-- The reports screen is still waiting for the rest of Phase 5.
-- The main application window and final integration are still waiting for
-  Phase 6.
+1. Open the `it-help-desk-management-system` folder as the VS Code workspace.
+2. Run **Java: Reload Projects** from the Command Palette.
+3. Open **Run and Debug** and select **Run Help Desk**.
 
-## Progress recorded on December 10, 2026
+The project `.vscode` settings include `lib/**/*.jar`, and the launch
+configuration sets the project directory as the working directory so the
+application opens `db/helpdesk.db`.
 
-- Phase 5 was completed. `ReportManager` was added with the status reports
-  and CSV export.
-- Phase 6 was completed. `MainFrame` connects the Dashboard, Tickets,
-  Technicians, and Reports screens, and `Main` starts the application.
-- The full source tree compiled successfully with the available JDK.
-- The application was started with the demo data. The dashboard counts, the
-  report contents for each status, the CSV export, and navigation between all
-  four screens were checked.
-- A new ticket created on the Tickets screen appeared on the dashboard and in
-  the reports after switching screens.
-- Phase 7 was ready to begin with application-wide testing, bug fixes, and
-  final demo preparation.
+## Compile and run from PowerShell
 
-## Progress recorded on December 11, 2026
-
-- Reviewed the existing implementation and kept the current package structure,
-  shared `AppData` instance, and required features.
-- Removed the repeated `out/` entries from `.gitignore`.
-- Replaced component-index lookups in `TicketPanel` with clearly named button
-  variables, without changing the button actions.
-- Moved assigned-ticket counting into
-  `TechnicianManager.getAssignedTicketCount()`. `TechnicianPanel` now asks the
-  manager for the count instead of scanning ticket data in the table model.
-- Compiled all 14 Java source files with Java 21 compatibility using
-  `javac --release 21`; 30 class files were produced.
-- Ran a focused smoke test for technician assignment counts and construction
-  of the affected Swing panels successfully.
-- Final manual testing, screenshots, documentation completion, and oral-defense
-  preparation are still in progress.
-
-## Progress recorded on December 14, 2026
-
-- Added `IT HELP DESK AND SUPPORT TICKET MANAGEMENT SYSTEM.md` to the
-  repository as a text-based softcopy of the 25-page hardcopy documentation.
-- Preserved the documentation's page order and included page markers so the
-  Markdown file can be organized or edited before printing.
-- The softcopy includes the project description, objectives, features, class
-  descriptions, testing summary, member contributions, rubric, evaluation
-  sheet, and AI Usage Declaration Form.
-- Phase 7 remains in progress while the group completes final manual testing,
-  screenshot organization, and oral-defense preparation.
-
-## Compile and run the application
-
-From this project directory, run the following in PowerShell:
+Run these commands from the project directory:
 
 ```powershell
 $sources = Get-ChildItem -Path .\src -Recurse -Filter *.java -File |
     ForEach-Object { $_.FullName }
 javac --release 21 -encoding UTF-8 -d .\out $sources
-java -cp .\out Main
+java -cp ".\out;lib\sqlite-jdbc-3.36.0.3.jar" Main
 ```
 
-Add `--demo` to the last command (`java -cp .\out Main --demo`) to start with
-sample technicians and tickets. Without it, the application starts empty.
-Data is kept in memory only, so it is cleared when the application closes.
+Keep the terminal's current directory at the project root when running the
+app. `DatabaseManager` also accepts an explicit database path with
+`-Dhelpdesk.db=<path>` if the database is stored elsewhere.
+
+## Database setup
+
+The project includes `db/helpdesk.db`. Keep this file with the project to retain
+its current tickets and technicians. If creating a fresh database, run the
+following from the project directory with the `sqlite3` command-line tool:
+
+```powershell
+sqlite3 .\db\helpdesk.db ".read .\db\helpdesk_sqlite.sql"
+```
+
+Run the SQL script only against a new or intentionally reset database. It
+creates tables and inserts default categories and demo records; running it
+again against an existing database will fail or duplicate seed data.
+
+## Progress recorded on December 10, 2026
+
+- Phase 5 was completed. `ReportManager` provides status reports and CSV export.
+- Phase 6 was completed. `MainFrame` connects the Dashboard, Tickets,
+  Technicians, and Reports screens, and `Main` starts the application.
+- The source tree compiled, and dashboard counts, status reports, CSV export,
+  and navigation between all four screens were checked.
+
+## Progress recorded on December 11, 2026
+
+- Replaced component-index lookups in `TicketPanel` with named button
+  variables, without changing the button actions.
+- Added assigned-ticket counting to `TechnicianManager` so the technician
+  screen gets counts from the manager.
+- The full source tree compiled with Java 21, and focused smoke checks passed.
+
+## Progress recorded on December 14, 2026
+
+- Added `IT HELP DESK AND SUPPORT TICKET MANAGEMENT SYSTEM.md`, a text-based
+  softcopy of the project documentation.
+- Phase 7 remained in progress while manual testing and demo preparation
+  continued.
+
+## Progress recorded on December 16, 2026
+
+- SQLite persistence was integrated for tickets, technicians, and categories.
+- The SQLite driver and VS Code project launch configuration were added.
+- Compilation and a database smoke check passed for loading, CRUD, workflow,
+  persistence after reload, Swing panel construction, and CSV export. Full user
+  acceptance testing should still cover each screen and demo scenario.

@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Help Desk",
+            "request": "launch",
+            "mainClass": "Main",
+            "classPaths": [
+                "$Auto",
+                "lib/sqlite-jdbc-3.36.0.3.jar"
+            ],
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

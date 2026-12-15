@@ -77,11 +77,17 @@ public class TicketManager {
             throw new IllegalArgumentException("Please select an existing category.");
         }
 
-        ticket.setCustomerName(customerName);
-        ticket.setIssueTitle(issueTitle);
-        ticket.setDescription(description);
-        ticket.setCategory(savedCategory);
-        ticket.setPriority(priority);
+        try {
+            ticket.setCustomerName(customerName);
+            ticket.setIssueTitle(issueTitle);
+            ticket.setDescription(description);
+            ticket.setCategory(savedCategory);
+            ticket.setPriority(priority);
+            appData.updateTicket(ticket);
+        } catch (RuntimeException e) {
+            appData.reload(); // discard partial edits so memory matches the database
+            throw e;
+        }
     }
 
     /**
